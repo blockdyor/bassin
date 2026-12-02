@@ -12,7 +12,7 @@ Please email: hello@blockdyor.com
 
 For sensitive reports, encrypt your message with the public GPG key for blockdyor:
 
-- Fingerprint: FBCC 7A51 65C9 71BF
+- Fingerprint: 3A2D B34D 4BD3 5CC7 48B3 9C4F DE1B 2E67 A760 23A1
 - Public key: https://blockdyor.com/contact/
 
 Please include as much of the following as possible:
