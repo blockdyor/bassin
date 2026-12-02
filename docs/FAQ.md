@@ -4,7 +4,7 @@
 
 ## Which version does this documentation cover?
 
-Bassin 2.1.20 (UI 2.1.20) with CKPool `v1.2.0-3` (simultaneous Stratum V1 + opt-in Stratum V2, Bitcoin Core v32+ IPC mount + RPC/ZMQ fallback, hardened Bearer-authenticated Config API with key allowlist & explicit Save/Restart, offline local GeoIP for the globe marker, 2-container low-RAM stack, and built-in Worker Best Diff Leaderboard widget) is now live on both the Official Umbrel App Store and the Blockdyor community app store. Older un-updated 2.1.4 installations use the previous dashboard without Connect, Insights, or the Settings editor/log viewer. Check your installed version in Umbrel and consult the [release channels](getting-started.md#choose-a-release-channel) if needed.
+Bassin **2.1.21** (UI `2.1.21` / `0a40605` with compact `BGEO v2` offline GeoIP, pre-compressed gzip assets, and lazy-loaded 3D globe) with CKPool **`v1.2.0-5`** (upstream `bb7991c6`, portable `-O3 -flto=auto`, simultaneous Stratum V1 + opt-in Stratum V2, Bitcoin Core v32+ IPC mount + RPC/ZMQ fallback, hardened Bearer-authenticated Config API with key allowlist & explicit Save/Restart, 2-container low-RAM stack, and built-in Worker Best Diff Leaderboard widget) is live on the Blockdyor community app store (package `2.1.22`) and submitted to the Official Umbrel App Store in [PR #6467](https://github.com/getumbrel/umbrel-apps/pull/6467) (official store currently at `2.1.20`). Older un-updated 2.1.4 installations use the previous dashboard without Connect, Insights, or the Settings editor/log viewer. Check your installed version in Umbrel and consult the [release channels](getting-started.md#choose-a-release-channel) if needed.
 
 ## What do I need, and what credentials go in my miner?
 
@@ -76,7 +76,7 @@ The approximate location of a public IP reported by your Bitcoin node. You can d
 
 The node-location helper uses HTTPS for public Bitcoin RPC endpoints. It allows plain HTTP only to a private or loopback address. This rule applies to the globe marker, not to miner Stratum connections or CKPool’s mining RPC client.
 
-The server-side helper resolves the node’s public IP locally against a bundled offline GeoIP database (DB-IP City Lite, CC BY 4.0, read on disk via `py3-maxminddb`) and writes the resulting local metadata file for the browser. Neither the server nor the browser contacts any external geolocation or IP-lookup service. If the node only reports private, loopback, or Tor addresses, or no usable metadata is available, the globe has no marker. A remotely hosted Bitcoin node produces a marker at that node’s approximate location, not your miner’s location.
+The server-side helper resolves the node’s public IP locally against a bundled offline GeoIP table (compiled from DB-IP City Lite under CC BY 4.0 into a compact 51.4 MiB `BGEO v2` binary table queried via pure-Python binary search with zero persistent RAM) and writes the resulting local metadata file for the browser. Neither the server nor the browser contacts any external geolocation or IP-lookup service. If the node only reports private, loopback, or Tor addresses, or no usable metadata is available, the globe has no marker. A remotely hosted Bitcoin node produces a marker at that node’s approximate location, not your miner’s location.
 
 ## Why does the header show `CKPool —`?
 

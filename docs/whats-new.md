@@ -2,7 +2,14 @@
 
 [Back to Bassin](../README.md)
 
-This guide covers the changes now available in the community release through **2.1.20**. Store release notes and [Bassin UI pull requests](https://github.com/blockdyor/bassin-ui/pulls?q=is%3Apr+is%3Amerged) provide the implementation history.
+This guide covers the changes through **2.1.21** (published as `2.1.22` in the Blockdyor community app store and submitted to the Official Umbrel App Store in [PR #6467](https://github.com/getumbrel/umbrel-apps/pull/6467)). Store release notes and [Bassin UI pull requests](https://github.com/blockdyor/bassin-ui/pulls?q=is%3Apr+is%3Amerged) provide the implementation history.
+
+## 2.1.21 — 27 November 2026 (Smaller & Faster UI, Compact BGEO v2 GeoIP & CKPool `v1.2.0-5`)
+
+- **CKPool `v1.2.0-5` (upstream `bb7991c6` + portable `-O3 -flto=auto`):** pulls upstream Stratum V2 vardiff (`0d6841bb`), `suggest_difficulty` highdiff floor (`fa521486`), and SV2 passthrough (`bb7991c6`) fixes, compiles with portable `-O3` and LTO (`-flto=auto`) on `amd64` and `arm64`, and exports the packaging revision to `/www/pool/version.json` so the Bassin header displays `CKPool v1.2.0-5`.
+- **~49% smaller UI container image (`79.0 MiB` → `40.4 MiB` on `amd64`, `79.4 MiB` → `40.7 MiB` on `arm64`):** replaces the 121 MiB offline DB-IP MMDB + `py3-maxminddb`/`libmaxminddb` C extension with a build-time-compiled **51.4 MiB** `BGEO v2` lat/lon binary lookup table (`0.1°` palette + start-only IPv4/IPv6 `/64` ranges) queried via pure Python stdlib binary search (0 MB persistent RAM, zero external geolocation requests).
+- **Faster page loads & smaller frontend bundle:** pre-compresses static UI assets (`.gz` sidecars) with immutable `Cache-Control` headers on hashed `/assets/*`, lazy-loads the 3D `Globe` chunk (`488 kB` gzip) asynchronously with `globe-full.webp` as its fallback so Home paints immediately (`11.5 kB` gzip entry), and removes unused fonts, favicons, UI components, npm packages, and redundant GeoJSON metadata (`web/` `4.5 MiB` → `3.4 MiB`).
+- UI build [`0a40605`](https://github.com/blockdyor/bassin-ui/actions/runs/45912083566) (SonarCloud Quality Gate A / 0 issues), CKPool build [`v1.2.0-5`](https://github.com/blockdyor/docker-ckpool-solo/releases/tag/v1.2.0-5).
 
 ## 2.1.20 — 25 November 2026 (State-Aware Pool Startup Status)
 
@@ -111,12 +118,12 @@ In 2.1.10 these were file-editing controls; starting in **2.1.15**, valid change
 
 ## The CKPool container
 
-The community release uses [Blockdyor’s CKPool Solo container](https://github.com/blockdyor/docker-ckpool-solo) (`v1.2.0-3`), packaging pinned upstream CKPool `be3e1e07` and `secp256k1` `ebf59432` for amd64 and arm64. The image is pinned by digest in the store manifest. Packaging uses portable compilation settings, a non-root `1000:1000` runtime, ZeroMQ, Noise-encrypted Stratum V2 (`--enable-sv2`), optional Cap’n Proto Mining IPC, and a built-in startup supervisor entrypoint.
+The release uses [Blockdyor’s CKPool Solo container](https://github.com/blockdyor/docker-ckpool-solo) (`v1.2.0-5`), packaging pinned upstream CKPool `bb7991c6` and `secp256k1` `ebf59432` for amd64 and arm64. The image is pinned by digest in the store manifest. Packaging uses portable `-O3 -flto=auto` compilation settings, a non-root `1000:1000` runtime, ZeroMQ, Noise-encrypted Stratum V2 (`--enable-sv2`), optional Cap’n Proto Mining IPC, and a built-in startup supervisor entrypoint.
 
 Maintaining this container at `ghcr.io/blockdyor/docker-ckpool-solo` lets Bassin’s backend and UI changes be tested and released together. The mining software remains upstream CKPool; this is the maintained packaging used by both the community and official Umbrel packages.
 
-Standard JSON-RPC + ZMQ remains the default so both **Bitcoin Core** and **Bitcoin Knots** (including 29.3 and earlier) work out of the box without enabling IPC. Backend improvements do not increase an ASIC’s physical hashrate. Available capabilities are described in the [settings guide](settings.md#ckpool-v120-2-bitcoin-core--knots-and-mining-ipc).
+Standard JSON-RPC + ZMQ remains the default so both **Bitcoin Core** and **Bitcoin Knots** (including 29.3 and earlier) work out of the box without enabling IPC. Backend improvements do not increase an ASIC’s physical hashrate. Available capabilities are described in the [settings guide](settings.md#ckpool-v120-5-bitcoin-core-v32-ipc-and-bitcoin-knots).
 
 ## Official and community releases
 
-As of 26 November 2026, Bassin **2.1.20** is live on both the [Official Umbrel App Store](https://github.com/getumbrel/umbrel-apps/tree/master/bassin) (merged in [PR #6404](https://github.com/getumbrel/umbrel-apps/pull/6404), which superseded [#6167](https://github.com/getumbrel/umbrel-apps/pull/6167)) and [Blockdyor’s community store](https://github.com/blockdyor/blockdyor-umbrel-community-app-store/tree/master/blockdyor-bassin). New changes continue to land in the community store for testing first before being submitted to the official store.
+As of 2 December 2026, Bassin **2.1.20** is live on the [Official Umbrel App Store](https://github.com/getumbrel/umbrel-apps/tree/master/bassin) (merged in [PR #6404](https://github.com/getumbrel/umbrel-apps/pull/6404)), with [PR #6467](https://github.com/getumbrel/umbrel-apps/pull/6467) open to update it to **2.1.21** (`bassin-ui:0a40605` + `docker-ckpool-solo:v1.2.0-5`), matching [Blockdyor’s community store](https://github.com/blockdyor/blockdyor-umbrel-community-app-store/tree/master/blockdyor-bassin) (published as package `2.1.22`). New changes continue to land in the community store for testing first before being submitted to the official store.

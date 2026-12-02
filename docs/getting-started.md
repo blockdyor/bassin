@@ -4,12 +4,12 @@
 
 ## Choose a release channel
 
-As of 26 November 2026:
+As of 2 December 2026:
 
 | Channel | Version | App ID | Web port | Stratum ports |
 | --- | --- | --- | --- | --- |
-| [Official Umbrel store](https://github.com/getumbrel/umbrel-apps/tree/master/bassin) | Package 2.1.20 / UI 2.1.20 / CKPool `v1.2.0-3` (`be3e1e07`) | `bassin` | `5008` | `3456` (SV1), `3457` (SV2), `3458` (SV2 JD) |
-| [Blockdyor community store](https://github.com/blockdyor/blockdyor-umbrel-community-app-store/tree/master/blockdyor-bassin) | Package 2.1.20 / UI 2.1.20 / CKPool `v1.2.0-3` (`be3e1e07`) | `blockdyor-bassin` | `5009` | `3456` (SV1), `3457` (SV2), `3458` (SV2 JD) |
+| [Official Umbrel store](https://github.com/getumbrel/umbrel-apps/tree/master/bassin) | Package 2.1.20 / UI 2.1.20 / CKPool `v1.2.0-3` (`be3e1e07`) — 2.1.21 pending in [PR #6467](https://github.com/getumbrel/umbrel-apps/pull/6467) | `bassin` | `5008` | `3456` (SV1), `3457` (SV2), `3458` (SV2 JD) |
+| [Blockdyor community store](https://github.com/blockdyor/blockdyor-umbrel-community-app-store/tree/master/blockdyor-bassin) | Package 2.1.22 / UI 2.1.21 (`0a40605`) / CKPool `v1.2.0-5` (`bb7991c6`) | `blockdyor-bassin` | `5009` | `3456` (SV1), `3457` (SV2), `3458` (SV2 JD) |
 
 The linked store manifests are the source of truth for later releases. The `duckaxe-bassin` package retained in the main project repository is legacy packaging, not the current community installation source.
 

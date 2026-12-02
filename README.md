@@ -8,7 +8,7 @@ Run a Bitcoin solo mining pool on your Umbrel. Your node supplies the block temp
 
 Bassin combines [CKPool](https://github.com/ckolivas/ckpool) with a dashboard based on the [Umbrel Bitcoin UI](https://github.com/getumbrel/umbrel-bitcoin/tree/master/apps/ui). Open Home to see your pool’s hashrate, or use Insights to check an individual worker.
 
-**Current release: Bassin 2.1.20 (Bassin UI 2.1.20) with CKPool `v1.2.0-3` (simultaneous Stratum V1 + opt-in Noise-encrypted Stratum V2, Bitcoin Core v32+ IPC mining with RPC/ZMQ fallback, hardened Bearer-authenticated Config API with key allowlist & explicit Save/Restart, offline local GeoIP globe lookup, 2-container low-RAM architecture, and built-in Worker Best Diff Leaderboard widget).** Available in both the [Official Umbrel App Store](https://apps.umbrel.com/app/bassin) (merged in [PR #6404](https://github.com/getumbrel/umbrel-apps/pull/6404) on 26 November 2026) and the [Blockdyor community app store](https://github.com/blockdyor/blockdyor-umbrel-community-app-store).
+**Current release: Bassin 2.1.21 (Bassin UI `2.1.21` / `0a40605`, ~49% smaller Docker image with compact `BGEO v2` offline GeoIP, pre-compressed gzip + immutable caching, and lazy-loaded 3D globe) with CKPool `v1.2.0-5` (upstream `bb7991c6`, Stratum V2 vardiff & highdiff fixes, portable `-O3 -flto=auto`, top-bar build revision, simultaneous Stratum V1 + opt-in Noise-encrypted Stratum V2, Bitcoin Core v32+ IPC mining with RPC/ZMQ fallback, hardened Bearer-authenticated Config API, 2-container low-RAM architecture, and built-in Worker Best Diff Leaderboard widget).** Available in the [Blockdyor community app store](https://github.com/blockdyor/blockdyor-umbrel-community-app-store) (package `2.1.22`) and submitted to the [Official Umbrel App Store](https://apps.umbrel.com/app/bassin) in [PR #6467](https://github.com/getumbrel/umbrel-apps/pull/6467) (currently live at `2.1.20` from [PR #6404](https://github.com/getumbrel/umbrel-apps/pull/6404)).
 
 ![Bassin gallery: mining with your own Bitcoin node](docs/gallery/01-decentralization.jpg)
 
@@ -18,7 +18,7 @@ California is the demo location shown in the gallery. Self-hosting keeps your po
 
 ## What’s inside
 
-These features are available in Bassin 2.1.20 on both the Official Umbrel App Store and the Blockdyor community app store. Older installations (2.1.4 and earlier) use the previous dashboard without the Connect dialog, Insights, or the Settings editor and log viewer.
+These features are available in the redesigned Bassin (2.1.20 on the Official Umbrel App Store; 2.1.21 optimizations + CKPool `v1.2.0-5` in the Blockdyor community app store and [PR #6467](https://github.com/getumbrel/umbrel-apps/pull/6467)). Older installations (2.1.4 and earlier) use the previous dashboard without the Connect dialog, Insights, or the Settings editor and log viewer.
 
 - **Home:** interactive globe, accepted/rejected share quality, and animated hashrate averages from one minute to seven days.
 - **Insights:** workers, round best share, best share ever, share rate, uptime, a hashrate chart, live **Stratum V2 & Job Declaration** telemetry, and searchable worker details.
